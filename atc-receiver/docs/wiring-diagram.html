@@ -118,135 +118,120 @@ code { font-family: var(--font-mono); font-size: 13px; background: var(--zone); 
 
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">도면 · 안테나 1개 / SDR 3대 / Raspberry Pi 5</span>
+    <span class="eyebrow">도면 · 안테나 1개 / 수신기 3대 / Raspberry Pi 5</span>
     <h1>ATC·ADS-B 수신국 배선 도면</h1>
-    <p>안테나에서 라즈베리파이까지 모든 연결을 번호로 표시했습니다. 도면의 번호(①–⑭)는 아래 부품표, 커넥터표와 같습니다. 케이블은 8D-FB 20m, LNA는 안테나 쪽 방수함에 두는 권장 구성 기준입니다.</p>
-    <div class="sheet"><span>DWG <b>01</b> 결선도</span><span>DWG <b>02</b> 실외 설치</span><span>DWG <b>03</b> 커넥터</span><span>DWG <b>04</b> 레벨도</span><span>기준 <b>2026-11</b></span></div>
+    <p>실외에는 안테나와 케이블만 두고, 필터·증폭기·수신기는 모두 실내에 설치하는 구성입니다. 도면의 번호(①–⑬)는 아래 부품표, 커넥터표와 같습니다. 실제 구매한 부품(Diamond D3000N, LMR400 20m, RadarBox FlightStick, 위성용 4분배기) 기준입니다.</p>
+    <div class="sheet"><span>DWG <b>01</b> 결선도</span><span>DWG <b>02</b> 설치 단면</span><span>DWG <b>03</b> 커넥터</span><span>DWG <b>04</b> 레벨도</span><span>기준 <b>2026-11</b></span></div>
   </header>
 
   <!-- DWG 01 -->
   <section>
     <h2><span class="dwg">DWG 01</span>전체 결선도</h2>
-    <p class="lead">검은 실선은 고주파 신호, 분홍 점선은 LNA 전원(DC 5V)입니다. 전원은 실내의 바이어스-T에서 넣어 동축 케이블 안쪽 도체를 타고 실외 LNA까지 올라갑니다.</p>
+    <p class="lead">검은 실선은 고주파 신호, 분홍 점선은 LNA 전원(DC 5V)입니다. 바이어스-T와 LNA가 모두 실내에 있어서 전원은 짧은 SMA 점퍼로만 오가고, 실외로는 전기가 나가지 않습니다.</p>
     <div class="frame">
-      <svg viewBox="0 0 1120 760" role="img" aria-labelledby="d1t d1d">
+      <svg viewBox="0 0 1120 800" role="img" aria-labelledby="d1t d1d">
         <title id="d1t">전체 결선도</title>
-        <desc id="d1d">디스콘 안테나에서 낙뢰보호기, FM 노치, 광대역 LNA를 거쳐 8D-FB 20m 케이블로 실내 바이어스-T, 4분배기에 연결되고, 분배기 출력이 1090MHz 필터와 에어밴드 필터 두 개를 거쳐 RTL-SDR V4 세 대로 들어가며, USB 허브를 통해 라즈베리파이 5에 연결된다.</desc>
+        <desc id="d1d">실외의 디스콘 안테나가 LMR400 20m 케이블로 실내에 들어와 낙뢰보호기, FM 노치, 광대역 LNA, 바이어스-T를 거쳐 4분배기에 연결된다. 분배기 출력은 RadarBox FlightStick, 에어밴드 필터 두 개를 거친 RTL-SDR V3 두 대, 그리고 종단기로 나뉘며, 수신기들은 USB 허브를 통해 라즈베리파이 5에 연결된다.</desc>
 
-        <!-- zones -->
-        <rect class="z" x="10" y="10" width="1100" height="250" rx="6"/>
-        <text class="zl" x="26" y="34">실외 · 마스트</text>
-        <rect class="z" x="10" y="310" width="1100" height="440" rx="6"/>
-        <text class="zl" x="26" y="334">실내</text>
+        <rect class="z" x="10" y="10" width="1100" height="160" rx="6"/>
+        <text class="zl" x="1094" y="34" text-anchor="end">실외 · 안테나만</text>
+        <rect class="z" x="10" y="220" width="1100" height="570" rx="6"/>
+        <text class="zl" x="26" y="244">실내</text>
 
         <!-- ① antenna -->
-        <line class="ant" x1="56" y1="58" x2="104" y2="58"/>
-        <line class="ant" x1="80" y1="58" x2="80" y2="235"/>
-        <path class="ant" d="M80 64 L46 140 M80 64 L64 140 M80 64 L96 140 M80 64 L114 140"/>
-        <text class="t" x="98" y="200">① 디스콘 안테나</text>
-        <text class="s" x="98" y="217">25–1300MHz · N(F)</text>
+        <line class="ant" x1="56" y1="54" x2="104" y2="54"/>
+        <line class="ant" x1="80" y1="54" x2="80" y2="160"/>
+        <path class="ant" d="M80 60 L50 126 M80 60 L67 126 M80 60 L93 126 M80 60 L110 126"/>
+        <text class="t" x="124" y="70">① Diamond D3000N 디스콘</text>
+        <text class="s" x="124" y="88">25–3000MHz · N(F) · 커넥터 방수 테이핑</text>
 
-        <!-- ② jumper -->
-        <path class="rf" d="M80 170 H230"/>
-        <text class="sm" x="96" y="162">② 점퍼 N(M)–N(M)</text>
+        <!-- ② cable -->
+        <path class="rf" d="M80 140 H215 V250"/>
+        <text class="t" x="230" y="192">② LMR400 20m · N(M)–N(M)</text>
+        <text class="sm" x="230" y="209">1090MHz 약 −2.8dB · 130MHz 약 −1.0dB · 창문 아래 드립 루프</text>
 
         <!-- ③ arrester -->
-        <rect class="bx" x="230" y="140" width="142" height="60" rx="3"/>
-        <text class="t" x="242" y="164">③ 낙뢰보호기</text>
-        <text class="s" x="242" y="184">DC 패스 · N(F)–N(F)</text>
-        <path class="gnd" d="M300 200 V232"/>
-        <path class="gnd" d="M286 232 H314 M291 238 H309 M296 244 H304"/>
-        <text class="gl" x="290" y="242" text-anchor="end">접지선 → 건물 접지</text>
-
-        <!-- weatherproof box -->
-        <rect class="bx d" x="400" y="60" width="560" height="182" rx="4"/>
-        <text class="zl" x="414" y="82">IP65 방수함</text>
-        <path class="rf" d="M372 170 H430"/>
+        <rect class="bx" x="150" y="250" width="135" height="60" rx="3"/>
+        <text class="t" x="162" y="274">③ 낙뢰보호기</text>
+        <text class="s" x="162" y="294">N형 · 인입부</text>
+        <path class="gnd" d="M218 310 V342"/>
+        <path class="gnd" d="M204 342 H232 M209 348 H227 M214 354 H222"/>
+        <text class="gl" x="240" y="352">접지선 → 건물 접지</text>
+        <path class="rf" d="M285 280 H330"/>
 
         <!-- ④ FM notch -->
-        <rect class="bx" x="430" y="140" width="150" height="60" rx="3"/>
-        <text class="t" x="442" y="164">④ FM 노치</text>
-        <text class="s" x="442" y="184">88–108MHz 차단 · SMA</text>
-        <path class="rf" d="M580 170 H630"/>
+        <rect class="bx" x="330" y="250" width="145" height="60" rx="3"/>
+        <text class="t" x="342" y="274">④ FM 노치</text>
+        <text class="s" x="342" y="294">88–108MHz 차단</text>
+        <path class="rf" d="M475 280 H520"/>
 
         <!-- ⑤ LNA -->
-        <rect class="bx k" x="630" y="128" width="172" height="84" rx="3"/>
-        <text class="t" x="642" y="152">⑤ 광대역 LNA</text>
-        <text class="s" x="642" y="172">+18.7dB · NF 0.6dB (900MHz)</text>
-        <text class="s" x="642" y="192">전원: 출력단 DC 3–5V</text>
-        <path class="rf" d="M802 170 H1040 V330"/>
-        <text class="sm" x="814" y="160">SMA→N 격벽 어댑터</text>
+        <rect class="bx k" x="520" y="244" width="172" height="76" rx="3"/>
+        <text class="t" x="532" y="268">⑤ 광대역 LNA V2</text>
+        <text class="s" x="532" y="287">+18.7dB · NF 0.6dB</text>
+        <text class="s" x="532" y="305">IN ← 노치 · OUT → 바이어스-T</text>
+        <path class="rf" d="M692 280 H745"/>
+        <path class="dc" d="M745 300 H692"/>
+        <text class="dcl" x="697" y="318">DC 5V</text>
 
-        <!-- DC path up to LNA -->
-        <path class="dc" d="M1054 340 V184 H802"/>
-        <text class="dcl" x="818" y="202">DC 5V ↑ (동축 중심도체)</text>
+        <!-- ⑥ bias-T -->
+        <rect class="bx k" x="745" y="244" width="200" height="76" rx="3"/>
+        <text class="t" x="757" y="268">⑥ 바이어스-T</text>
+        <text class="s" x="757" y="287">RF+DC 포트 → LNA OUT</text>
+        <text class="s" x="757" y="305">RF 포트 → 분배기</text>
+        <path class="usb" d="M845 320 V346"/>
+        <rect class="bx" x="770" y="346" width="150" height="30" rx="3"/>
+        <text class="s" x="784" y="366">USB-A 5V 충전기</text>
+        <path class="rf" d="M945 280 H1040 V400"/>
 
-        <!-- ⑥ cable label -->
-        <text class="t" x="1028" y="282" text-anchor="end">⑥ 8D-FB 20m · N(M)–N(M)</text>
-        <text class="sm" x="1028" y="299" text-anchor="end">1090MHz −3.6dB · 130MHz −1.1dB</text>
-
-        <!-- ⑦ bias-T -->
-        <rect class="bx k" x="880" y="330" width="210" height="76" rx="3"/>
-        <text class="t" x="892" y="354">⑦ 바이어스-T 인젝터</text>
-        <text class="s" x="892" y="374">RF+DC 포트 → 안테나 쪽</text>
-        <text class="s" x="892" y="393">RF 포트 → 분배기 쪽</text>
-        <path class="usb" d="M985 406 V432"/>
-        <rect class="bx" x="925" y="432" width="150" height="32" rx="3"/>
-        <text class="s" x="940" y="453">USB 5V 어댑터</text>
-
-        <!-- ⑧ splitter -->
-        <path class="rf" d="M880 368 H780"/>
-        <rect class="bx" x="560" y="336" width="220" height="70" rx="3"/>
-        <text class="t" x="572" y="360">⑧ 4분배기 5–2400MHz</text>
-        <text class="s" x="572" y="380">IN 1 · OUT 4 · 약 −7dB</text>
-        <text class="sm" x="572" y="398">DC 차단됨 (⑦이 막아 줌)</text>
+        <!-- ⑦ splitter -->
+        <rect class="bx" x="790" y="400" width="290" height="64" rx="3"/>
+        <text class="t" x="802" y="424">⑦ 4분배기 SP-04 (F형)</text>
+        <text class="s" x="802" y="444">5–2400MHz · F→SMA 어댑터 · 약 −7dB</text>
 
         <!-- fan-out -->
-        <path class="rf" d="M600 406 V428 H150 V490"/>
-        <path class="rf" d="M640 406 V440 H390 V490"/>
-        <path class="rf" d="M680 406 V452 H630 V490"/>
-        <path class="rf" d="M720 406 V464 H870 V490"/>
-        <text class="sm" x="196" y="422">SMA 점퍼 RG316</text>
+        <path class="rf" d="M830 464 V480 H150 V520"/>
+        <path class="rf" d="M870 464 V492 H390 V520"/>
+        <path class="rf" d="M910 464 V504 H630 V520"/>
+        <path class="rf" d="M950 464 V520"/>
+        <text class="sm" x="180" y="474">SMA 점퍼 RG316</text>
 
-        <!-- ⑨ ADS-B -->
-        <rect class="bx" x="55" y="490" width="190" height="60" rx="3"/>
-        <text class="t" x="67" y="514">⑨ 1090MHz SAW 필터</text>
-        <text class="s" x="67" y="534">패시브 · 전원 불필요</text>
-        <!-- ⑩ BPF -->
-        <rect class="bx" x="295" y="490" width="190" height="60" rx="3"/>
-        <text class="t" x="307" y="514">⑩ 에어밴드 필터</text>
-        <text class="s" x="307" y="534">118–137MHz 통과</text>
-        <rect class="bx" x="535" y="490" width="190" height="60" rx="3"/>
-        <text class="t" x="547" y="514">⑩ 에어밴드 필터</text>
-        <text class="s" x="547" y="534">118–137MHz 통과</text>
-        <!-- ⑪ dummy -->
-        <rect class="bx" x="775" y="490" width="190" height="60" rx="3"/>
-        <text class="t" x="787" y="514">⑪ 50Ω 더미로드</text>
-        <text class="s" x="787" y="534">예비 포트 · UHF용 SDR 자리</text>
+        <!-- ⑧ FlightStick -->
+        <rect class="bx k" x="45" y="520" width="210" height="64" rx="3"/>
+        <text class="t" x="57" y="544">⑧ RadarBox FlightStick</text>
+        <text class="s" x="57" y="563">ADS-B · 1090 필터+LNA 내장</text>
+        <text class="sm" x="57" y="579">시리얼 1090 · 게인 낮게 시작</text>
+        <!-- ⑨ BPF -->
+        <rect class="bx" x="295" y="520" width="190" height="60" rx="3"/>
+        <text class="t" x="307" y="544">⑨ 에어밴드 필터</text>
+        <text class="s" x="307" y="564">118–136MHz 통과</text>
+        <rect class="bx" x="535" y="520" width="190" height="60" rx="3"/>
+        <text class="t" x="547" y="544">⑨ 에어밴드 필터</text>
+        <text class="s" x="547" y="564">118–136MHz 통과</text>
+        <!-- ⑩ terminator -->
+        <rect class="bx" x="855" y="520" width="190" height="60" rx="3"/>
+        <text class="t" x="867" y="544">⑩ F형 75Ω 종단기</text>
+        <text class="s" x="867" y="564">빈 포트 · UHF용 SDR 자리</text>
 
-        <!-- ⑫ SDRs -->
-        <path class="rf" d="M150 550 V580 M390 550 V580 M630 550 V580"/>
-        
-        <rect class="bx k" x="55" y="580" width="190" height="52" rx="3"/>
-        <text class="t" x="67" y="603">⑫ RTL-SDR V3</text>
-        <text class="sm" x="67" y="621">시리얼 1090</text>
-        <rect class="bx k" x="295" y="580" width="190" height="52" rx="3"/>
-        <text class="t" x="307" y="603">⑫ RTL-SDR V3</text>
-        <text class="sm" x="307" y="621">시리얼 AIR1</text>
-        <rect class="bx k" x="535" y="580" width="190" height="52" rx="3"/>
-        <text class="t" x="547" y="603">⑫ RTL-SDR V3</text>
-        <text class="sm" x="547" y="621">시리얼 AIR2</text>
+        <!-- ⑪ SDRs -->
+        <path class="rf" d="M390 580 V610 M630 580 V610"/>
+        <rect class="bx k" x="295" y="610" width="190" height="52" rx="3"/>
+        <text class="t" x="307" y="633">⑪ RTL-SDR V3</text>
+        <text class="sm" x="307" y="651">시리얼 AIR1</text>
+        <rect class="bx k" x="535" y="610" width="190" height="52" rx="3"/>
+        <text class="t" x="547" y="633">⑪ RTL-SDR V3</text>
+        <text class="sm" x="547" y="651">시리얼 AIR2</text>
 
-        <!-- ⑬ hub, ⑭ pi -->
-        <path class="usb" d="M150 632 V662 M390 632 V662 M630 632 V662"/>
-        <rect class="bx" x="55" y="662" width="680" height="48" rx="3"/>
-        <text class="t" x="395" y="684" text-anchor="middle">⑬ 유전원 USB 3.0 허브</text>
-        <text class="s" x="395" y="701" text-anchor="middle">전용 어댑터 5V 3A 이상 · 동글 사이에 짧은 USB 연장선</text>
-        <path class="usb" d="M735 686 H800"/>
-        <rect class="bx k" x="800" y="644" width="290" height="84" rx="3"/>
-        <text class="t" x="814" y="668">⑭ Raspberry Pi 5</text>
-        <text class="s" x="814" y="688">readsb · tar1090 · atcctl</text>
-        <text class="s" x="814" y="707">Wi-Fi → Tailscale → 원격 접속</text>
+        <!-- ⑫ hub, ⑬ pi -->
+        <path class="usb" d="M150 584 V700 M390 662 V700 M630 662 V700"/>
+        <rect class="bx" x="45" y="700" width="690" height="48" rx="3"/>
+        <text class="t" x="390" y="722" text-anchor="middle">⑫ 유전원 USB 3.0 허브</text>
+        <text class="s" x="390" y="739" text-anchor="middle">전용 어댑터 5V 3A 이상 · 수신기 사이에 짧은 USB 연장선</text>
+        <path class="usb" d="M735 724 H800"/>
+        <rect class="bx k" x="800" y="684" width="290" height="84" rx="3"/>
+        <text class="t" x="814" y="708">⑬ Raspberry Pi 5</text>
+        <text class="s" x="814" y="728">readsb · tar1090 · atcctl</text>
+        <text class="s" x="814" y="747">Wi-Fi → Tailscale → 원격 접속</text>
       </svg>
     </div>
     <div class="legend">
@@ -262,74 +247,66 @@ code { font-family: var(--font-mono); font-size: 13px; background: var(--zone); 
     <h2><span class="dwg">BOM</span>도면 번호별 부품</h2>
     <div class="tbl">
       <table>
-        <thead><tr><th>번호</th><th>부품</th><th>추천 제품</th><th>역할</th></tr></thead>
+        <thead><tr><th>번호</th><th>부품</th><th>제품</th><th>상태</th></tr></thead>
         <tbody>
-          <tr><td class="n">①</td><td>디스콘 안테나</td><td>알리 25–1300MHz 디스콘 / Diamond D-130NJ</td><td>모든 대역을 안테나 하나로 수신</td></tr>
-          <tr><td class="n">②</td><td>짧은 점퍼</td><td>8D-FB 또는 LMR-400, N(M)–N(M) 0.5–1m</td><td>안테나와 낙뢰보호기 연결</td></tr>
-          <tr><td class="n">③</td><td>낙뢰보호기</td><td>N형, <b>DC 패스</b> 타입</td><td>유도뢰 서지를 접지로 흘려보냄</td></tr>
-          <tr><td class="n">④</td><td>FM 노치 필터</td><td>RTL-SDR Blog Broadcast FM Band-Stop (Amazon)</td><td>FM 방송이 LNA를 포화시키지 않게 차단</td></tr>
-          <tr><td class="n">⑤</td><td>광대역 LNA</td><td>RTL-SDR Blog Wideband LNA V2 (Amazon) · IN=노치 쪽, OUT +5V=케이블 쪽</td><td>케이블·분배 손실 전에 신호 증폭</td></tr>
-          <tr><td class="n">⑥</td><td>메인 동축</td><td>8D-FB 20m, N(M)–N(M) 국내 주문제작</td><td>실외와 실내 연결</td></tr>
-          <tr><td class="n">⑦</td><td>바이어스-T 인젝터</td><td>USB 전원형, 10MHz–6GHz</td><td>동축으로 LNA에 5V 공급, 실내 쪽 DC 차단</td></tr>
-          <tr><td class="n">⑧</td><td>4분배기</td><td>5–2400MHz (1090 포함 필수)</td><td>신호를 SDR 여러 대로 나눔</td></tr>
-          <tr><td class="n">⑨</td><td>1090MHz 필터</td><td>FlightAware 1090 MHz ADS-B Bandpass Filter (1090 only 버전)</td><td>1090MHz만 통과, 전원 불필요</td></tr>
-          <tr><td class="n">⑩</td><td>에어밴드 필터 ×2</td><td>118–137(138)MHz 대역통과</td><td>ATC 대역만 통과</td></tr>
-          <tr><td class="n">⑪</td><td>50Ω 더미로드</td><td>SMA 종단기</td><td>빈 포트를 막아 분배 균형 유지</td></tr>
-          <tr><td class="n">⑫</td><td>SDR ×3</td><td>RTL-SDR Blog V3 R860 (시리얼 1090 / AIR1 / AIR2) · V4 재고가 있으면 그대로 사용 가능</td><td>수신과 디지털 변환</td></tr>
-          <tr><td class="n">⑬</td><td>유전원 USB 허브</td><td>UGREEN / ORICO, 5V 3A 이상</td><td>동글 전원 안정화</td></tr>
-          <tr><td class="n">⑭</td><td>Raspberry Pi 5</td><td>8GB + 27W 전원</td><td>디코딩, 웹 제어, 원격 접속</td></tr>
+          <tr><td class="n">①</td><td>디스콘 안테나</td><td>Diamond D3000N (25–3000MHz, N형)</td><td>결제 완료 (WiMo)</td></tr>
+          <tr><td class="n">②</td><td>메인 동축</td><td>LMR400 20m, N(M)–N(M)</td><td>배송 중 · 도착하면 외경 약 10.3mm 확인</td></tr>
+          <tr><td class="n">③</td><td>낙뢰보호기</td><td>N형 동축 서지 어레스터 + 접지선 4mm² 이상</td><td>구매 예정</td></tr>
+          <tr><td class="n">④</td><td>FM 노치 필터</td><td>RTL-SDR Blog Broadcast FM Band-Stop</td><td>주문 완료 (Amazon)</td></tr>
+          <tr><td class="n">⑤</td><td>광대역 LNA</td><td>RTL-SDR Blog Wideband LNA V2</td><td>배송 중 (Amazon)</td></tr>
+          <tr><td class="n">⑥</td><td>바이어스-T</td><td>10MHz–6GHz, USB Type-C 전원 (DYKB 계열)</td><td>구매 예정</td></tr>
+          <tr><td class="n">⑦</td><td>4분배기</td><td>SP-04 5–2400MHz 위성용 (F형) + F-J→SMA-K 어댑터</td><td>분배기 배송 중 · 어댑터 구매 예정</td></tr>
+          <tr><td class="n">⑧</td><td>ADS-B 수신기</td><td>RadarBox FlightStick (1090 필터·LNA 내장)</td><td>배송 중 (12월 7일)</td></tr>
+          <tr><td class="n">⑨</td><td>에어밴드 필터 ×2</td><td>BPF 118–136MHz, SMA M to F (예비 1개)</td><td>배송 중</td></tr>
+          <tr><td class="n">⑩</td><td>F형 종단기</td><td>F type 75Ω terminator</td><td>구매 예정</td></tr>
+          <tr><td class="n">⑪</td><td>SDR ×2</td><td>RTL-SDR Blog V3 R860 (시리얼 AIR1 / AIR2)</td><td>구매 예정</td></tr>
+          <tr><td class="n">⑫</td><td>유전원 USB 허브</td><td>UGREEN / ORICO, 5V 3A 이상</td><td>구매 예정</td></tr>
+          <tr><td class="n">⑬</td><td>Raspberry Pi 5</td><td>8GB + 27W 전원</td><td>구매 예정</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="foot">실외 장비가 없어져 방수함, 격벽 어댑터, DC 패스형 낙뢰보호기는 필요 없습니다. 낙뢰보호기는 DC가 지나가지 않는 위치라 일반형도 됩니다.</p>
   </section>
 
   <!-- DWG 02 -->
   <section>
-    <h2><span class="dwg">DWG 02</span>실외 설치 단면도</h2>
-    <p class="lead">낙뢰보호기와 방수함은 마스트에 붙이고, 케이블은 창문 아래로 한 번 처지게(드립 루프) 한 뒤 들어오게 합니다. 접지선은 짧고 곧게 건물 접지로 보냅니다.</p>
+    <h2><span class="dwg">DWG 02</span>설치 단면도</h2>
+    <p class="lead">마스트에는 안테나만 올립니다. 케이블은 창문 아래로 한 번 처지게(드립 루프) 한 뒤 들어오게 하고, 들어오자마자 낙뢰보호기를 달아 짧고 곧은 접지선으로 건물 접지에 연결합니다.</p>
     <div class="frame narrow">
       <svg viewBox="0 0 720 440" role="img" aria-labelledby="d2t d2d">
-        <title id="d2t">실외 설치 단면도</title>
-        <desc id="d2d">건물 옥상 마스트 위에 디스콘 안테나가 있고, 마스트에 낙뢰보호기와 방수함이 붙어 있다. 접지선은 마스트를 따라 내려와 건물 벽을 타고 접지로 연결된다. 동축 케이블은 옥상을 지나 벽을 타고 내려와 창문 아래에서 드립 루프를 만든 뒤 창문으로 들어가 실내 장비에 연결된다.</desc>
+        <title id="d2t">설치 단면도</title>
+        <desc id="d2d">건물 옥상 마스트 위에 디스콘 안테나만 있다. 동축 케이블은 마스트를 따라 내려와 옥상을 지나 벽을 타고 내려가고, 창문 아래에서 드립 루프를 만든 뒤 창문으로 들어온다. 창문 바로 안쪽에 낙뢰보호기가 있고 접지선이 건물 접지로 연결되며, 그 뒤에 실내 장비가 있다.</desc>
 
         <line class="earth" x1="20" y1="400" x2="700" y2="400"/>
         <rect class="bld" x="60" y="200" width="360" height="200"/>
         <rect class="win" x="414" y="268" width="12" height="34"/>
-        <text class="zl" x="76" y="388">실내</text>
+        <text class="zl" x="76" y="226">실내</text>
 
-        <!-- mast + antenna -->
         <line class="ant" x1="300" y1="40" x2="300" y2="200"/>
         <line class="ant" x1="275" y1="40" x2="325" y2="40"/>
         <path class="ant" d="M300 46 L268 96 M300 46 L286 96 M300 46 L314 96 M300 46 L332 96"/>
-        <text class="t" x="344" y="46">① 디스콘 (약 1.7m)</text>
+        <text class="t" x="344" y="46">① D3000N (약 1.7m)</text>
         <text class="s" x="344" y="63">주변 지붕·나무보다 높게</text>
+        <text class="s" x="344" y="96">실외에는 안테나와 케이블만</text>
+        <text class="sm" x="344" y="113">안테나 커넥터: 자기융착 → 전기테이프</text>
 
-        <!-- ② ③ -->
-        <path class="rf" d="M300 98 Q322 100 322 108"/>
-        <rect class="bx" x="306" y="108" width="44" height="16" rx="2"/>
-        <text class="s" x="358" y="121">③ 낙뢰보호기 (DC 패스)</text>
-        <!-- box -->
-        <path class="rf" d="M328 124 V136"/>
-        <rect class="bx k" x="306" y="136" width="50" height="38" rx="3"/>
-        <text class="s" x="364" y="153">④⑤ 방수함 (FM 노치 + LNA)</text>
-        <text class="sm" x="364" y="170">커넥터: 자기융착 → 전기테이프</text>
-
-        <!-- ⑥ cable route with drip loop -->
-        <path class="rf" d="M331 174 V198 H425 Q432 198 432 206 V318 Q432 334 446 334 Q460 334 460 318 V300 Q460 285 445 285 H395 V318 H380"/>
+        <path class="rf" d="M304 100 V198 H425 Q432 198 432 206 V318 Q432 334 446 334 Q460 334 460 318 V300 Q460 285 445 285 H398"/>
         <text class="s" x="472" y="322">드립 루프</text>
         <text class="sm" x="472" y="338">빗물이 창으로 타고 들지 않게</text>
-        <text class="s" x="472" y="262">⑥ 8D-FB 20m</text>
+        <text class="s" x="472" y="262">② LMR400 20m</text>
         <text class="sm" x="472" y="278">창틀 통과: 플랫 케이블 또는 벽 관통</text>
 
-        <!-- indoor gear -->
-        <rect class="bx" x="140" y="296" width="240" height="48" rx="3"/>
-        <text class="t" x="152" y="317">⑦–⑭ 실내 장비</text>
-        <text class="s" x="152" y="335">바이어스-T → 분배기 → SDR → Pi</text>
+        <rect class="bx" x="362" y="277" width="36" height="16" rx="2"/>
+        <text class="s" x="354" y="270" text-anchor="end">③ 낙뢰보호기 (인입부)</text>
+        <path class="rf" d="M362 285 H350 V324 H340"/>
 
-        <!-- ground -->
-        <path class="gnd" d="M306 116 H292 V200 H70 V404"/>
+        <rect class="bx" x="80" y="300" width="260" height="48" rx="3"/>
+        <text class="t" x="92" y="321">④–⑬ 실내 장비</text>
+        <text class="s" x="92" y="339">노치 → LNA → 바이어스-T → 분배기 → 수신기</text>
+
+        <path class="gnd" d="M380 293 V378 H70 V404"/>
         <path class="gnd" d="M56 404 H84 M61 410 H79 M66 416 H74"/>
-        <text class="gl" x="80" y="190">접지선 4mm² 이상 · 짧고 곧게</text>
+        <text class="gl" x="92" y="372">접지선 4mm² 이상 · 짧고 곧게</text>
         <text class="gl" x="92" y="418">건물 접지 / 접지봉</text>
       </svg>
     </div>
@@ -338,24 +315,26 @@ code { font-family: var(--font-mono); font-size: 13px; background: var(--zone); 
   <!-- DWG 03 -->
   <section>
     <h2><span class="dwg">DWG 03</span>연결부별 커넥터와 어댑터</h2>
-    <p class="lead">대부분의 연결 실수는 커넥터 규격 때문에 생깁니다. 노란 칸이 따로 준비해야 할 어댑터입니다. 커넥터 성별은 제품마다 다를 수 있으니 도착하면 하나씩 맞춰 보세요.</p>
+    <p class="lead">노란 칸이 따로 준비해야 할 어댑터입니다. 커넥터 성별(수 M = 가운데 핀, 암 F = 가운데 구멍)은 제품마다 다를 수 있으니 도착하면 하나씩 맞춰 보세요.</p>
     <div class="tbl">
       <table>
         <thead><tr><th>연결</th><th>앞 장비 쪽</th><th>필요한 어댑터·케이블</th><th>뒤 장비 쪽</th></tr></thead>
         <tbody>
-          <tr><td class="n">①→③</td><td class="c">안테나 N(F)</td><td>② 점퍼 N(M)–N(M)</td><td class="c">낙뢰보호기 N(F)</td></tr>
+          <tr><td class="n">①→②</td><td class="c">안테나 N(F)</td><td>바로 연결 · 방수 테이핑</td><td class="c">LMR400 N(M)</td></tr>
+          <tr><td class="n">②→③</td><td class="c">LMR400 N(M)</td><td>바로 연결</td><td class="c">낙뢰보호기 N(F)</td></tr>
           <tr><td class="n">③→④</td><td class="c">낙뢰보호기 N(F)</td><td><span class="adp">N(M)–SMA(M) 어댑터</span></td><td class="c">FM 노치 SMA(F)</td></tr>
-          <tr><td class="n">④→⑤</td><td class="c">FM 노치 SMA</td><td><span class="adp">SMA(M)–SMA(M)</span> 노치에 동봉</td><td class="c">LNA 입력 SMA(F)</td></tr>
-          <tr><td class="n">⑤→⑥</td><td class="c">LNA 출력 SMA(F)</td><td><span class="adp">SMA(M)–N(F) 격벽 어댑터</span> 방수함 벽에 고정</td><td class="c">8D-FB N(M)</td></tr>
-          <tr><td class="n">⑥→⑦</td><td class="c">8D-FB N(M)</td><td><span class="adp">N(F)–SMA(M) 어댑터</span></td><td class="c">바이어스-T RF+DC SMA(F)</td></tr>
-          <tr><td class="n">⑦→⑧</td><td class="c">바이어스-T RF SMA(F)</td><td>SMA(M)–SMA(M) 점퍼 RG316 · 분배기가 F형이면 <span class="adp">F(M)–SMA(F)</span></td><td class="c">분배기 IN</td></tr>
-          <tr><td class="n">⑧→⑨⑩⑪</td><td class="c">분배기 OUT ×4</td><td>SMA(M)–SMA(M) 점퍼 RG316 ×3 + 더미로드</td><td class="c">필터 입력 SMA</td></tr>
-          <tr><td class="n">⑨⑩→⑫</td><td class="c">필터 출력 SMA</td><td>필터가 SMA(F)면 <span class="adp">SMA(M)–SMA(M)</span></td><td class="c">V3 안테나 단자 SMA(F)</td></tr>
-          <tr><td class="n">⑫→⑬</td><td class="c">V3 USB-A</td><td>짧은 USB 연장선 30cm (동글끼리 붙지 않게)</td><td class="c">허브 USB 3.0</td></tr>
+          <tr><td class="n">④→⑤</td><td class="c">FM 노치 SMA(F)</td><td><span class="adp">SMA(M)–SMA(M)</span> 노치에 동봉</td><td class="c">LNA IN SMA(F)</td></tr>
+          <tr><td class="n">⑤→⑥</td><td class="c">LNA OUT SMA(F)</td><td>SMA(M)–SMA(M) 점퍼 RG316 (또는 LNA 동봉 어댑터)</td><td class="c">바이어스-T RF+DC SMA(F)</td></tr>
+          <tr><td class="n">⑥→⑦</td><td class="c">바이어스-T RF SMA(F)</td><td>SMA(M)–SMA(M) 점퍼 + <span class="adp">F(M)–SMA(F) 어댑터</span></td><td class="c">분배기 IN F(F)</td></tr>
+          <tr><td class="n">⑦→⑧</td><td class="c">분배기 OUT1 F(F)</td><td><span class="adp">F(M)–SMA(F)</span> + SMA(M)–SMA(M) 점퍼</td><td class="c">FlightStick SMA(F)</td></tr>
+          <tr><td class="n">⑦→⑨</td><td class="c">분배기 OUT2·3 F(F)</td><td><span class="adp">F(M)–SMA(F)</span> · 필터 IN이 수면 바로, 암이면 점퍼</td><td class="c">에어밴드 필터 IN</td></tr>
+          <tr><td class="n">⑨→⑪</td><td class="c">필터 OUT</td><td>OUT이 수면 바로, 암이면 SMA(M)–SMA(M) 점퍼</td><td class="c">V3 SMA(F)</td></tr>
+          <tr><td class="n">⑦→⑩</td><td class="c">분배기 OUT4 F(F)</td><td>F형 75Ω 종단기를 바로 끼움</td><td class="c">—</td></tr>
+          <tr><td class="n">⑧⑪→⑫</td><td class="c">수신기 USB-A</td><td>짧은 USB 연장선 30cm (수신기끼리 붙지 않게)</td><td class="c">허브 USB 3.0</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="foot"><b>SMA와 RP-SMA를 혼동하지 마세요.</b> RP-SMA는 Wi-Fi 안테나용으로 가운데 핀 배치가 반대라, 끼워져도 신호가 통하지 않습니다. 알리에서 어댑터를 살 때 상품명에 RP가 없는지 확인하세요.</p>
+    <p class="foot"><b>준비할 어댑터:</b> N(M)–SMA(M) 1개, F-J→SMA-K 4개(+예비 1), SMA 수-수 점퍼 RG316 20cm 4–5개, F형 75Ω 종단기 1개. <b>SMA와 RP-SMA를 혼동하지 마세요.</b> 상품명에 RP가 들어간 어댑터는 맞지 않습니다.</p>
   </section>
 
   <!-- DWG 04 -->
@@ -368,7 +347,7 @@ code { font-family: var(--font-mono); font-size: 13px; background: var(--zone); 
         <tbody id="lvlBody"></tbody>
       </table>
     </div>
-    <p class="foot">SDR 입력은 안테나 단자보다 약 8–10dB 큰 신호를 받습니다. 그래서 SDR 게인은 30–40dB에서 시작하고, 잡음이 늘거나 없는 신호가 보이면 낮춥니다. ADS-B 분기는 ⑨ 필터 손실을 빼도 안테나 단자보다 약 5.7dB 큰 신호가 들어갑니다.</p>
+    <p class="foot">케이블 손실이 LNA보다 먼저 생기는 구성이라, LNA를 실외에 둘 때보다 ADS-B 감도가 약 3dB 낮습니다(최대 거리 약 70%). ATC는 차이가 1dB 안팎이라 거의 같습니다. FlightStick은 자체 LNA가 있어 readsb 게인을 28dB 정도로 낮게 시작하고, 메시지 수를 보며 조절하세요.</p>
   </section>
 
   <!-- 전원·주의 -->
@@ -377,20 +356,20 @@ code { font-family: var(--font-mono); font-size: 13px; background: var(--zone); 
     <div class="cards">
       <div class="card"><h3>설치 순서</h3><ul>
         <li>모든 RF 커넥터를 먼저 다 연결합니다.</li>
-        <li>⑦ 바이어스-T에 USB 5V를 꽂아 LNA 전원을 켭니다.</li>
-        <li>⑬ 허브 전원을 켜고 ⑭ Pi를 부팅합니다.</li>
-        <li><code>rtl_test -t</code>로 SDR 3대(1090 / AIR1 / AIR2)가 보이는지 확인합니다.</li>
+        <li>⑥ 바이어스-T에 USB 5V를 꽂아 LNA 전원을 켭니다.</li>
+        <li>⑫ 허브 전원을 켜고 ⑬ Pi를 부팅합니다.</li>
+        <li><code>rtl_test -t</code>로 수신기 3대(1090 / AIR1 / AIR2)가 보이는지 확인합니다.</li>
       </ul></div>
-      <div class="card"><h3>바이어스-T 켜고 끄기</h3><ul>
-        <li><b>SDR 3대 모두 OFF</b>(기본값). ⑨는 패시브 필터라 전원이 필요 없습니다.</li>
-        <li>나중에 전원이 필요한 필터 LNA로 바꾸면 그 동글만 readsb 옵션 <code>--enable-biastee</code>로 켭니다.</li>
-        <li>⑤ 광대역 LNA는 ⑦ 인젝터가 전원을 넣으므로 동글 바이어스-T와 상관없습니다.</li>
+      <div class="card"><h3>전원 정리</h3><ul>
+        <li>⑤ LNA 전원은 ⑥ 바이어스-T가 넣습니다. 바이어스-T에는 USB-A 충전기와 A-to-C 케이블을 쓰세요.</li>
+        <li>⑧ FlightStick과 ⑪ V3의 바이어스-T 기능은 <b>모두 OFF</b>(기본값)로 둡니다.</li>
+        <li>설치 전에 멀티미터로 바이어스-T의 RF+DC 포트 약 5V, RF 포트 0V를 확인하세요.</li>
       </ul></div>
       <div class="card warn"><h3>망가뜨리기 쉬운 실수</h3><ul>
-        <li>⑦을 거꾸로 꽂으면 분배기와 SDR 쪽으로 DC가 들어갑니다. <b>RF+DC 포트가 안테나 쪽</b>입니다.</li>
-        <li>전원이 들어간 상태에서 동축을 뽑고 꽂지 마세요. 순간 단락으로 LNA가 상할 수 있습니다.</li>
-        <li>③이 DC 차단형이면 LNA에 전원이 안 갑니다. tar1090 메시지 수가 LNA 장착 전과 같다면 이것부터 의심하세요.</li>
-        <li>천둥번개가 칠 때는 동축을 실내 장비에서 분리해 두는 것이 가장 안전합니다.</li>
+        <li>⑥을 거꾸로 꽂으면 분배기와 수신기 쪽으로 DC가 들어갑니다. <b>RF+DC 포트가 LNA 쪽</b>입니다.</li>
+        <li>⑤ LNA 방향을 지키세요. IN은 노치 쪽, OUT(+5V)은 바이어스-T 쪽입니다.</li>
+        <li>전원이 들어간 상태에서 커넥터를 뽑고 꽂지 마세요.</li>
+        <li>천둥번개가 칠 때는 LMR400을 낙뢰보호기에서 분리해 두는 것이 가장 안전합니다.</li>
       </ul></div>
     </div>
   </section>
@@ -400,13 +379,13 @@ code { font-family: var(--font-mono); font-size: 13px; background: var(--zone); 
 "use strict";
 // 단계별 이득(+)/손실(−), dB. 일반적인 사양 기준 추정값
 const STAGES = [
+  ["② LMR400 20m", -2.8, -1.0],
   ["③ 낙뢰보호기", -0.2, -0.1],
   ["④ FM 노치", -0.5, -0.5],
-  ["⑤ 광대역 LNA", 20, 20],
-  ["⑥ 8D-FB 20m", -3.6, -1.1],
-  ["⑦ 바이어스-T", -0.5, -0.3],
-  ["⑧ 4분배기", -7, -7],
-  ["⑨ 1090 필터 / ⑩ 에어밴드 필터", -2.5, -1.2],
+  ["⑤ 광대역 LNA", 18.7, 20],
+  ["⑥ 바이어스-T", -0.5, -0.3],
+  ["⑦ 4분배기 + F-SMA 어댑터", -7.5, -7.3],
+  ["⑨ 에어밴드 필터", null, -2.0],
 ];
 const MIN = -5, MAX = 22, span = MAX - MIN;
 const pos = (v) => ((v - MIN) / span) * 100;
